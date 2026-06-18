@@ -1,0 +1,196 @@
+{
+  "$comment": "Project-level governance for the Agentic Delivery Model. Permissions encode the safety rails; hooks enforce the quality gates AND the gated context layer (human sign-off before any sync). Copy/commit this as .claude/settings.json.",
+  "permissions": {
+    "defaultMode": "plan",
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Edit",
+      "Write",
+      "Bash(npm run *)",
+      "Bash(npm test*)",
+      "Bash(npm ci)",
+      "Bash(npm install)",
+      "Bash(pnpm *)",
+      "Bash(npx prettier *)",
+      "Bash(npx eslint *)",
+      "Bash(npx tsc *)",
+      "Bash(npx jest *)",
+      "Bash(npx vitest *)",
+      "Bash(python -m *)",
+      "Bash(python3 -m *)",
+      "Bash(pytest*)",
+      "Bash(ruff *)",
+      "Bash(black *)",
+      "Bash(mypy *)",
+      "Bash(uv *)",
+      "Bash(pip install *)",
+      "Bash(bash .claude/hooks/sync-context.sh *)",
+      "Bash(git status)",
+      "Bash(git diff*)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git log*)",
+      "Bash(git checkout -b *)",
+      "Bash(git switch *)",
+      "Bash(bash .claude/hooks/verify-integrity.sh*)",
+      "Bash(bash .claude/hooks/governance-check.sh*)"
+    ],
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean -fdx*)",
+      "Bash(terraform destroy*)",
+      "Bash(terraform apply -auto-approve*)",
+      "Bash(kubectl delete *)",
+      "Bash(docker system prune*)",
+      "Bash(aws *delete*)",
+      "Bash(aws *terminate*)",
+      "Bash(* drop database*)",
+      "Bash(* DROP DATABASE*)",
+      "Bash(curl * | bash)",
+      "Bash(curl * | sh)",
+      "Read(./.env)",
+      "Read(./**/.env)",
+      "Read(./**/*secret*)",
+      "Read(./**/*credential*)",
+      "Write(./.env)",
+      "Write(./context/requirements/**)",
+      "Write(./context/decisions/**)",
+      "Write(./context/artifacts/**)",
+      "Write(./context/telemetry/**)",
+      "Edit(./context/requirements/**)",
+      "Edit(./context/decisions/**)",
+      "Edit(./context/artifacts/**)",
+      "Edit(./context/telemetry/**)"
+    ],
+    "ask": [
+      "Bash(git push*)",
+      "Bash(terraform apply*)",
+      "Bash(kubectl apply *)",
+      "Bash(docker push *)",
+      "Bash(*migrate*)"
+    ],
+    "disableBypassPermissionsMode": "disable",
+    "additionalDirectories": []
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/audit-log.sh\" SessionStart"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/audit-log.sh\" UserPromptSubmit"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/gate-guard.sh\""
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/scope-guard.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/context-guard.sh\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/format-and-lint.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/type-check.sh\""
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/audit-log.sh\" PostToolUse"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/audit-log.sh\" SubagentStop"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/run-tests.sh\""
+          },
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/audit-log.sh\" Stop"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/audit-log.sh\" SessionEnd"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/audit-log.sh\" PreCompact"
+          }
+        ]
+      }
+    ]
+  },
+  "cleanupPeriodDays": 90,
+  "enableAllProjectMcpServers": false
+}

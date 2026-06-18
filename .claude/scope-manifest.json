@@ -1,0 +1,87 @@
+{
+  "_comment": "Authoritative scope-ownership map. Each agent may ONLY write to the paths listed under its 'writes' globs. The scope-guard hook enforces this; the Orchestrator and each contract reference it. Tune the repo-code globs (src/, tests/, infra/, ...) to your actual layout \u2014 the staging/ and context/ ownership should not change.",
+  "agents": {
+    "orchestrator": {
+      "owns": "Coordination & audit control plane only",
+      "writes": [
+        "context/board/**",
+        "context/gates/**",
+        "context/audit/**"
+      ]
+    },
+    "solution-owner": {
+      "owns": "Requirements, scope, SOW/SPW, timeline, board, closeout summary",
+      "writes": [
+        "staging/requirements/**",
+        "staging/artifacts/sow*",
+        "staging/artifacts/spw*",
+        "staging/artifacts/timeline*",
+        "staging/artifacts/ai-usage-summary*",
+        "context/board/**"
+      ]
+    },
+    "architect": {
+      "owns": "Design, ADRs, interface contracts",
+      "writes": [
+        "staging/decisions/**",
+        "staging/artifacts/design/**",
+        "staging/artifacts/contracts/**"
+      ]
+    },
+    "developer": {
+      "owns": "Implementation + unit tests + API docs",
+      "writes": [
+        "src/**",
+        "lib/**",
+        "app/**",
+        "packages/**",
+        "tests/unit/**",
+        "**/__tests__/**",
+        "**/*.test.*",
+        "**/*.spec.*",
+        "staging/artifacts/api/**"
+      ]
+    },
+    "tester": {
+      "owns": "E2E/regression/load/security suites, coverage matrix, quality gate",
+      "writes": [
+        "tests/e2e/**",
+        "tests/integration/**",
+        "tests/regression/**",
+        "tests/load/**",
+        "tests/performance/**",
+        "tests/security/**",
+        "staging/artifacts/coverage-matrix*",
+        "staging/telemetry/test-report*"
+      ]
+    },
+    "devops": {
+      "owns": "Pipelines, IaC, provisioning, observability, releases, runbooks",
+      "writes": [
+        "infra/**",
+        "deploy/**",
+        "ci/**",
+        ".github/**",
+        "Dockerfile*",
+        "docker-compose*",
+        "*.tf",
+        "*.tfvars",
+        "staging/artifacts/runbooks/**",
+        "staging/artifacts/release-notes*",
+        "staging/telemetry/observability*"
+      ]
+    },
+    "data-engineer": {
+      "owns": "Data model, pipelines, analytics datasets, ML models",
+      "writes": [
+        "data/**",
+        "pipelines/**",
+        "ml/**",
+        "models/**",
+        "staging/artifacts/data-model*",
+        "staging/artifacts/datasets*",
+        "staging/telemetry/data-quality*"
+      ]
+    }
+  }
+}

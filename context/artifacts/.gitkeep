@@ -1,0 +1,9 @@
+# Artifacts produced by agents land here, organised by type:
+#   design/        — component/data/integration designs (Architect)
+#   contracts/     — interface contracts: OpenAPI, schemas, events (Architect)
+#   api/           — documented API contract references (Developer)
+#   runbooks/      — operational runbooks (DevOps)
+#   coverage-matrix.md   — REQ -> test mapping (Tester)
+#   release-notes-*.md   — release notes (DevOps)
+#   data-model.md, datasets.md — data deliverables (Data Engineer)
+#   sow.md, spw.md, timeline.md, ai-usage-summary.md (Solution Owner)

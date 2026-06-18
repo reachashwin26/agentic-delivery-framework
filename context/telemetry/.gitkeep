@@ -1,0 +1,4 @@
+# Telemetry lands here:
+#   test-report-*.md     — Tester quality-gate results
+#   observability.md     — DevOps dashboards/alerts references
+#   data-quality.md      — Data Engineer quality/PII/retention metrics

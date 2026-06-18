@@ -1,0 +1,11 @@
+{
+  "$comment": "Governed external tools (Claude Code MCP servers), project-scoped and version-controlled. Default posture is least-privilege: declare ONLY the servers your use case needs, and keep enableAllProjectMcpServers=false in .claude/settings.json so each must be explicitly approved. Prefer read-only scopes; route any write/destructive external action through the same human gates as everything else. Replace the example below.",
+  "mcpServers": {
+    "_example_readonly_docs": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-everything"],
+      "env": {},
+      "_note": "EXAMPLE ONLY — remove. Add real servers (issue tracker, data warehouse, etc.) with the narrowest scope that works."
+    }
+  }
+}
