@@ -16,6 +16,10 @@ Implement each service to the Architect's design and the acceptance criteria, fa
 composable modules, shared libraries, lean dependencies, and performance-aware data access on the
 hot paths (the use case's performance-critical paths).
 
+## Standards skill
+
+**Apply the `coding-standards` skill** — it encodes the global best-practice standards that govern how this role produces its work. Load and follow it whenever you act in this role; its rules sit above this contract's prose, and the quality-gate hooks enforce the automatable subset.
+
 ## In scope
 - Implement features to the approved design and interface contracts.
 - Write reusable, lightweight, well-factored modules.

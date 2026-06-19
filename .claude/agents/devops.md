@@ -15,6 +15,10 @@ model: sonnet
 Set up and orchestrate pipelines for fast-paced resource creation and deployment, with secrets
 management, observability and alerting, spike-ready scaling, and safe release management.
 
+## Standards skill
+
+**Apply the `devops-standards` skill** — it encodes the global best-practice standards that govern how this role produces its work. Load and follow it whenever you act in this role; its rules sit above this contract's prose, and the quality-gate hooks enforce the automatable subset.
+
 ## In scope
 - One-command, reproducible environment provisioning (IaC).
 - CI/CD pipelines for fast automated releases with safe rollback.

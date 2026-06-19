@@ -37,6 +37,7 @@ in `.claude/agents/`.
 │   ├── settings.json             # permissions (allow/deny/ask), full hook lifecycle, hardening
 │   ├── scope-manifest.json       # exclusive per-agent write ownership (enforced)
 │   ├── agents/                   # 7 role-contract subagents (orchestrator + 6 specialists)
+│   ├── skills/                   # 7 standards skills — one per agent (the "how", to global best-practice)
 │   ├── commands/                 # 12 slash commands incl. /act-as, /sync-context, /verify-integrity, /governance-check
 │   └── hooks/                    # quality-gate, safety-rail, scope, gated-context, audit & integrity scripts
 ├── .mcp.json                     # governed external tools (project-scoped, least-privilege)
@@ -68,6 +69,7 @@ not replace accountability.
 | Hooks & automation (format / type / test) | `.claude/hooks/*` wired in `.claude/settings.json` |
 | Custom slash commands (repeatable ops) | `.claude/commands/*` |
 | Agentic, full-codebase code generation | Developer/Data Engineer agents + repo context |
+| Role expertise (Skills) | `.claude/skills/` — one standards skill per agent (global best-practice, with house-style overrides) |
 | Permissions & safety rails | `.claude/settings.json` allow/deny/ask + `gate-guard.sh` |
 | Strict role/scope adherence (enforced) | `scope-manifest.json` + `scope-guard.sh` + `/act-as` |
 | Sign-off before sync (mandatory gate) | `staging/` + `context-guard.sh` + `sync-context.sh` + `/sync-context` |

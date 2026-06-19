@@ -18,6 +18,10 @@ changes.
    "the ML/analytics models the use case requires", substitute your real targets.
 5. **MCP servers.** Declare any external tools your use case needs in `.mcp.json` (governed,
    default-deny). See `docs/governance.md`.
+6. **Your coding/house style.** Each agent's skill in `.claude/skills/` ships with global
+   best-practice and ends with a **Local overrides** section — put your team's style rules there and
+   they take precedence over the defaults. This is how you move from "global standard" to "our
+   standard" without touching the framework core.
 
 ## What NOT to change (the governance invariants)
 

@@ -16,6 +16,10 @@ Own the data model and pipelines, power the analytics/reporting layer with the K
 case needs, and run the ML/analytics models the use case requires (e.g. extraction, classification,
 anomaly/duplicate detection), under data-quality, privacy (PII), and retention controls.
 
+## Standards skill
+
+**Apply the `data-engineering-standards` skill** — it encodes the global best-practice standards that govern how this role produces its work. Load and follow it whenever you act in this role; its rules sit above this contract's prose, and the quality-gate hooks enforce the automatable subset.
+
 ## In scope
 - Governed data model and reliable ingestion pipelines.
 - Analytics-ready datasets feeding the dashboard and the agreed KPIs.

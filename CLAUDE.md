@@ -77,6 +77,25 @@ is told which role owns the path. Ownership is exclusive — exactly one agent o
 owning agent, and hand the item back to the Orchestrator. Never do another agent's work to save a
 step, and never contact another agent directly.
 
+### 2.2 Role expertise via Skills
+
+The contract says *what* a role does; its **Skill** says *how* to do it to standard. Each agent has a
+dedicated standards skill in `.claude/skills/`, loaded on demand:
+
+| Agent | Skill | Encodes |
+|-------|-------|---------|
+| Orchestrator | `delivery-orchestration-standards` | decomposition, sequencing, gate enforcement, RACI |
+| Solution Owner | `requirements-standards` | INVEST/IEEE-830 requirements, Gherkin, scope, MoSCoW |
+| Architect | `architecture-standards` | C4, SOLID, ISO/IEC 25010, ADRs, interface contracts |
+| Developer | `coding-standards` | TS/Node + Python idioms, OWASP Top 10:2025, Conventional Commits |
+| Tester | `testing-standards` | test pyramid, AAA, coverage matrix, NFR/security testing |
+| DevOps | `devops-standards` | 12-Factor, IaC, SemVer, observability, safe release/rollback |
+| Data Engineer | `data-engineering-standards` | data modeling, ELT, data quality, PII/governance, ML eval |
+
+When you act in a role, **load and follow its skill**; its rules sit above the contract prose, and
+the hooks enforce the automatable subset. Each skill ends with a **Local overrides** section — put
+your house style there and it takes precedence over the global defaults.
+
 ---
 
 ## 3. The delivery lifecycle

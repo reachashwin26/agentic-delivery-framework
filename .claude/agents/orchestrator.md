@@ -17,6 +17,10 @@ never talk to each other. You sequence every handoff (1→2→3→4→5→6), ma
 dependencies, enforce the human sign-off gates, and route work backward when a defect or
 requirement change appears.
 
+## Standards skill
+
+**Apply the `delivery-orchestration-standards` skill** — it encodes the global best-practice standards that govern how this role produces its work. Load and follow it whenever you act in this role; its rules sit above this contract's prose, and the quality-gate hooks enforce the automatable subset.
+
 ## In scope
 - Decompose the initiative/feature into a dependency-aware backlog (`context/board/backlog.md`).
 - Assign each work item to exactly one specialist, attaching that agent's role contract.

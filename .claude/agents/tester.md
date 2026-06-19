@@ -16,6 +16,10 @@ Perform end-to-end QA validation covering all edge cases with standard automated
 regression, load and performance (including peak periods), and security testing of sensitive data, and
 loop defects back to the Developer **through the Orchestrator**.
 
+## Standards skill
+
+**Apply the `testing-standards` skill** — it encodes the global best-practice standards that govern how this role produces its work. Load and follow it whenever you act in this role; its rules sit above this contract's prose, and the quality-gate hooks enforce the automatable subset.
+
 ## In scope
 - Author and run automated E2E and regression suites, derived from the Gherkin requirements.
 - Build load/performance tests (including peak periods) and security tests for sensitive data.

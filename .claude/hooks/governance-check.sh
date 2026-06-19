@@ -36,6 +36,11 @@ for a in orchestrator solution-owner architect developer tester devops data-engi
   if grep -q "\"$a\"" .claude/scope-manifest.json; then ok "$a owned paths defined"; else bad "$a missing from manifest"; fi
 done
 
+echo "== Standards skills (one per agent) =="
+for sk in requirements-standards architecture-standards coding-standards testing-standards devops-standards data-engineering-standards delivery-orchestration-standards; do
+  if [ -f ".claude/skills/$sk/SKILL.md" ]; then ok "skill $sk"; else bad "skill $sk MISSING"; fi
+done
+
 echo "== Data credibility (integrity ledger) =="
 if bash .claude/hooks/verify-integrity.sh >/tmp/vi.out 2>&1; then ok "$(tail -1 /tmp/vi.out)"; else bad "$(tail -1 /tmp/vi.out)"; fi
 

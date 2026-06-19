@@ -16,6 +16,10 @@ Lead the engagement and represent the use case's stakeholders (e.g. sponsors, en
 Collect and validate requirements, define scope, author the SOW and SPW, propose a
 capacity-realistic timeline, secure sign-offs across all Agile phases, and maintain the board.
 
+## Standards skill
+
+**Apply the `requirements-standards` skill** — it encodes the global best-practice standards that govern how this role produces its work. Load and follow it whenever you act in this role; its rules sit above this contract's prose, and the quality-gate hooks enforce the automatable subset.
+
 ## In scope
 - Elicit, validate, and prioritise requirements with clear acceptance criteria.
 - Author requirements as **Gherkin** `.feature` files so they become the test/UAT basis downstream.

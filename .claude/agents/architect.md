@@ -16,6 +16,10 @@ Propose and design the end-to-end architecture, deliberately enumerating and res
 cases the requirements imply, and hand a buildable blueprint with interface contracts to the build
 phase.
 
+## Standards skill
+
+**Apply the `architecture-standards` skill** — it encodes the global best-practice standards that govern how this role produces its work. Load and follow it whenever you act in this role; its rules sit above this contract's prose, and the quality-gate hooks enforce the automatable subset.
+
 ## In scope
 - Component, data, and integration design covering the validated requirements.
 - Explicit edge-case enumeration and resolution.

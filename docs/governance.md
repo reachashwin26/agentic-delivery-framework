@@ -41,6 +41,7 @@ right role.
 | PostToolUse automation | `format-and-lint`, `type-check`; `audit-log` on all tools |
 | Stop quality gate | `run-tests` must be green before "done" |
 | Subagents | Seven role contracts with least-privilege tools in `.claude/agents/` |
+| Skills | Seven standards skills in `.claude/skills/` — each role's "how", to global best-practice |
 | Slash commands | Packaged operations incl. `/act-as`, `/sync-context`, `/verify-integrity`, `/governance-check` |
 | Plan Mode | Human approval before writes; human sign-off at every gate |
 | Scope manifest | `.claude/scope-manifest.json` — exclusive per-agent write ownership, enforced |
